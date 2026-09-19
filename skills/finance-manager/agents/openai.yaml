@@ -1,0 +1,4 @@
+interface:
+  display_name: "Finance Manager"
+  short_description: "Reconcile shared costs and manage spending budgets"
+  default_prompt: "Use $finance-manager to review recent transactions, reconcile reimbursements, and show my remaining budget using confirmed rules."
