@@ -25,13 +25,16 @@ An excluded cash flow still affects the actual bank balance. Excluding it from a
 
 | Evidence or situation | Treatment |
 |---|---|
-| Pending authorization | Wait for posting; do not finalize categorization or count it as a separate settled purchase |
+| Pending authorization | Wait for posting; do not finalize categorization or count it as a separate settled purchase. Native splits may be unavailable until the transaction posts |
 | Movement between accounts owned by the user | Transfers on both recorded sides; identify fees separately |
 | Person acts as a currency-transfer intermediary | Transfers if ownership is confirmed; the person's name does not make it income or a friend advance |
 | Recurring deposit to the user's own savings/investment account | Transfers when ownership is confirmed; verify whether the product includes a genuine insurance premium or fee |
 | Credit-card payment | Transfers on checking debit and card credit; fees/interest remain expenses |
 | User pays another person's share | Receivable – Friends for that share only |
 | User reimburses someone for the user's own meal/activity | Restaurants/Entertainment/etc.; it is the user's consumption, not an excluded advance |
+| A participant repays more than their share and the user sends the excess back | Receivable – Friends for both the repayment and the return; note which event they settle |
+| One participant's repayment covers another participant's share | Receivable – Friends; note whose shares it covers so the other participant is not chased for it |
+| A repayment memo names a different event than the nearest bill (for example, a delivery order rather than a restaurant dinner) | Match it to the event its memo describes; proximity in time is not evidence |
 | Company owes the user an identified outlay | Receivable – Company; use the same category for repayment |
 | Client revenue funds payroll or other business costs | Visible Income – Business and visible economic business expense |
 | Personal purchase accidentally paid with a company card, then paid back by user | Personal economic expense on the repayment, unless the original purchase is already recorded as that expense; avoid counting both |
@@ -70,9 +73,25 @@ If the user decides to absorb `B`, the final split becomes:
 
 Record that the share was forgiven/covered. Do not create a fictional repayment. If previously classified as a receivable, reclassify just that forgiven share. Use a gifts category only if that is the user's chosen policy; the default here keeps an absorbed restaurant share in Restaurants.
 
+Under a gift policy, with `n` participants where the user paid for everyone:
+
+`Restaurants = T / n` (the user's share); `Gift = T / n` for each treated participant, one split row each
+
+Assign rounding remainders so the rows sum exactly to `T`. If one participant still repays part of their share, put the repaid part in Receivable – Friends (matched by their payment) and only the rest of that participant's share in Gift. Ask for the participant count and names when unknown; do not infer them from later payments.
+
 If the user already owed a participant `D` for an entertainment activity and pays that participant's meal share instead, allocate `D` to Entertainment & Activities. The remaining meal shares follow their own treatment. Record the offset without inventing income. Check that the entertainment expense was not already recorded elsewhere.
 
 For reciprocal household purchases of equivalent value, the accepted practical convention is to count the user's full recorded household payment in Home and note “settled in kind.” This keeps no receivable outstanding and invents no cash refund. It is an approximation for spending attribution across timing/categories, not an item-by-item account of each person's consumption. Revisit if amounts differ materially or exact attribution matters. Do not also import the other person's full purchase as the user's expense.
+
+## Per-person totals with tags
+
+Categories answer "what kind of spending"; tags can answer "for whom". When the user wants per-person totals:
+
+- Create one tag per person, after the user approves the list of names. Some ledgers only let you pick existing tags in split and inline editors, so create the tags in the tag settings first.
+- Tag only rows that belong to that person: their Gift share, their Receivable – Friends advance, and their repayments. Do not tag the user's own share.
+- Never put several person tags on one row: each tag total would count the whole row. Split by person first, then tag each row.
+- A person's tag total then nets gifts plus outstanding advances minus repayments. Report gifts and receivables separately when the user asks what they *gave* rather than what is still *owed*.
+- Check paginated or lazily loaded transaction lists: rows outside the current page are not tagged by a page-level pass.
 
 ## Payroll deposits containing reimbursements
 

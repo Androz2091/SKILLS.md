@@ -24,6 +24,8 @@ The defaults below are intentional budgeting choices, not tax-accounting rules. 
 - Show card-benefit credits as income while retaining the underlying gross expense.
 - Keep cafes, restaurants, groceries, taxi rides, bike share, and public transit distinguishable.
 - Ask concise questions when economic meaning is unknown. A merchant guess or an equal-looking amount is insufficient to finalize a split or repayment match.
+- When the user treats someone and has chosen a gift policy, keep the user's own share in its expense category and give each treated person's share its own Gift split row. Without that policy, follow the default in [Accounting rules](references/accounting.md#forgiving-or-offsetting-a-share).
+- When the user wants to know how much they spent on or advanced to each person, use one tag per person on per-person split rows (see [Per-person totals](references/accounting.md#per-person-totals-with-tags)).
 - Preserve native currencies for reconciliation. Use the ledger's configured base currency for consolidated budgets; never silently change it.
 
 ## Review and apply
@@ -36,6 +38,9 @@ The defaults below are intentional budgeting choices, not tax-accounting rules. 
 6. Add concise explanatory notes for debt offsets, forgiven shares, reimbursement matches, and unresolved advances. Do not mark an advance repaid until evidence supports settlement. “Reviewed” may mean the classification is complete while repayment is still outstanding; do not conflate those states.
 7. Verify saved rows and the relevant report. An optimistic UI update alone is not enough: read again after completion, or reload if persistence is uncertain. If a save times out, inspect the current record before retrying.
 8. Report completed changes, the effect on personal totals, and specific open questions. Keep counts of original records distinct from the number of resulting split rows.
+9. Before closing the review, inspect payee rules the ledger created on its own during the session (some apps create one whenever a payee is categorized inline). Propose deleting or narrowing any rule that is too generic for its payee; delete only with the user's approval.
+
+If an approved split cannot be applied yet (for example, the transaction is still pending), record the approved allocation in the private handoff and apply it once the transaction posts, without asking again.
 
 Do not accept prompts to apply a change to all similar transactions or create a recurring rule unless that scope is authorized and supported. For authorized recurring rules, constrain the payee, account, direction, currency, and amount where needed, and preview matches before saving.
 

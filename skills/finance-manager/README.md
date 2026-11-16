@@ -18,6 +18,7 @@ Example requests:
 - “Reconcile payroll reimbursements against company advances.”
 - “Check Lyft and bike history on my Android phone before calculating cost per ride.”
 - “Show how much remains in my food budget this month.”
+- “How much did I spend on each friend this month?”
 
 Provide access through an authorized connector, browser, or phone session. The skill does not bundle integrations, credentials, or network services. Android/ADB access is optional; unavailable source evidence should be reported rather than invented. The Pixel 9 Pro XL is one supported workflow example, not a hardware requirement.
 
@@ -28,8 +29,8 @@ A new agent can learn the accounting method from these files. It still needs the
 | File | Purpose |
 |---|---|
 | [SKILL.md](SKILL.md) | Entry point, scope, authorization, and review workflow |
-| [Accounting rules](references/accounting.md) | Category behavior, splits, reimbursements, and settlement edge cases |
-| [Evidence sources](references/evidence-sources.md) | Amazon, Central, banking, Lyft, and Android investigations |
+| [Accounting rules](references/accounting.md) | Category behavior, splits, reimbursements, gift policy, per-person tags, and settlement edge cases |
+| [Evidence sources](references/evidence-sources.md) | Amazon, Central, banking, payment memos, Lyft, tickets, and Android investigations |
 | [Budget review](references/budget-review.md) | Meaningful limits, spending analysis, and recurring review |
 | [Privacy and sharing](references/privacy-and-sharing.md) | Public/private boundary and release review |
 | [Agent metadata](agents/openai.yaml) | Codex discovery metadata |

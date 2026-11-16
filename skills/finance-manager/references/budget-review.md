@@ -7,6 +7,8 @@ Show two distinct answers when useful:
 - **Category budget:** personal spending versus the chosen category limit; useful for changing daily behavior.
 - **Monthly overall result:** included income minus included expenses; affected by payday timing, business costs, and one-offs.
 
+When monthly income looks unusually high or low, list salary deposits by pay period before drawing conclusions: a late payment can put an extra payday in one month and none in the next. Annotate each salary deposit with its pay period so the explanation stays visible.
+
 A bank balance also includes transfers and outstanding advances. It is not interchangeable with either measure. Do not call a month financially unhealthy solely because a salary deposit has not arrived yet.
 
 ## Prepare trustworthy inputs

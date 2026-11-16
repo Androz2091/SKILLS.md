@@ -6,11 +6,24 @@ Start with the posted transaction's full original descriptor and native currency
 
 Browser UI structure can change. Inspect current controls rather than reusing row positions, generated IDs, or a previously focused input. A date or amount cell may enter inline edit mode when clicked; use the actual detail control. Close untouched editors without typing. If editing, verify the exact row before saving.
 
+Re-locate a row immediately before every inline edit and confirm that the focused editor belongs to the expected row (date and amount) before typing. Layouts shift after saves, sorting, and pagination, so coordinates from a previous step can land on a neighbouring transaction. If a wrong row was edited, revert it first and check whether the mistake created a payee rule.
+
 Read pending status explicitly. A “hide pending” divider can follow the pending group rather than precede it. “Unreviewed” and “uncleared” do not necessarily mean pending.
+
+When recent purchases are missing, compare the account's last-sync time with the institution's own last-update time. A manual refresh cannot retrieve data the institution has not published yet; report the delay and resume later instead of refreshing repeatedly.
 
 Connected account sync may be incomplete. Distinguish absence of a repayment from proof it was never received. When new accounts are added, reconcile transfer pairs and potential duplicates before treating credits as new income. Do not delete suspected duplicates without comparing origin and identifiers.
 
 For current product documentation or merchant identification, use official sources where possible. Search generic merchant names only; do not send bank memos, people, actual amounts, order identifiers, or screenshots to public search. A search result identifies a possible merchant, not the purpose of the user's payment.
+
+## Peer-to-peer payment memos
+
+Peer-to-peer transfers (for example Zelle or Venmo) often appear in the ledger with only a name and a reference number. Their memos explain the purpose:
+
+- Incoming payments: payment-received notification emails usually include the amount, date, and memo.
+- Outgoing payments: the sender's "sent" history in the banking app shows the memo; ask the user for a screenshot when it is not otherwise available.
+
+Check the direction (sent or received) before explaining a transfer. Use the memo to match the payment to an event, and quote it in the transaction note. Order-confirmation emails from delivery apps identify the restaurant behind a delivery charge.
 
 ## Amazon orders
 
@@ -47,11 +60,16 @@ Inspect the foreground UI, use accessibility/UI hierarchy or a screenshot, and n
 
 Screenshots and UI dumps can expose identities, balances, locations, and routes. If artifacts are needed, store them in a private temporary directory outside the skill/repository, minimize their scope, and remove only task-created temporary files after use. Do not include device dumps or real screenshots in issues or commits.
 
+## Ticket purchases and the calendar
+
+When the user asks for it, cross-check identified ticket purchases with their calendar: one event per show, with the number of seats bought and the order reference in the description. Calendar entries generated automatically from emails may be read-only; add a note to them instead of creating duplicates. Flag schedule conflicts rather than resolving them.
+
 ## Ride counting and charge reconciliation
 
 Generic Lyft bank charges can represent car rides, bike rides, multiple rides billed together, a membership, reservation fees, or authorizations. Amount alone cannot reliably distinguish them.
 
-- Use main Lyft ride history for car trips and the bike app for individual bike trips.
+- Use main Lyft ride history for car trips and the bike app for individual bike trips. Receipt emails are a lighter alternative: subject lines usually distinguish single bike-ride receipts, aggregated weekly bike bills, cancelled-reservation fees, and car-ride receipts.
+- The billing pattern can change (for example, from a weekly aggregated bill to per-ride charges). Re-check receipts instead of assuming the previous cadence.
 - Match receipts/charge groups to native card totals. Allow for tips, fees, refunds, and posting delays.
 - Check membership/billing details for an apparent subscription; a missing ride match is not proof of membership.
 - Count actual completed rides by service date. A bank debit is a billing event, not a ride.
