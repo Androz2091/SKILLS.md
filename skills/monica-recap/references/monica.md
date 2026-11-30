@@ -1,0 +1,42 @@
+# Monica v6 notes
+
+Facts about Monica v6 (`v6.0.0-preview`, Laravel) that a recap needs. Check them against the running version: it is a preview and may change.
+
+## Reaching it
+
+On a self-hosted instance in Kubernetes, run PHP in the app container. The pod name changes on every rollout, so look it up first. Send the script on stdin so no file is left in the container:
+
+```sh
+kubectl -n <namespace> exec -i <monica pod> -c <app container> -- php artisan tinker < script.php
+```
+
+Wrap a change in `DB::beginTransaction()` and end with `DB::rollBack()` for the dry run. Run it again with `DB::commit()` once the output is right, and catch `Throwable` to roll back on any error.
+
+## People
+
+- Each vault has one contact with `is_me = true`: the user. Events are recorded on it.
+- `App\Actions\CreateContact(user, vault, firstName, lastName, nickname, …)` creates a contact on the vault's default structure.
+- Phone numbers live in a repeater. Find the field with key `phone` in the contact's structure version, and its parent field (the repeater). Then:
+  1. `CreateFieldValueRow(user, valuable: contact, field: repeater)`;
+  2. `SetFieldValue(user, valuable: contact, field: phoneField, row, value: '+1…')`.
+- To find a field in a structure, use `Field::where('key', …)->whereHas('sectionVersion.structureVersions', fn ($q) => $q->where('structure_versions.id', $contact->structure_version_id))`.
+
+## Relationships
+
+- `CreateRelationship(user, vault, contact, relationshipType, otherContact?, firstName?, lastName?, createsRecord = false, swapped = false)`.
+- For directed types, side A carries `role_a`. On `parent_child`, **A is the parent**. To make the other person the parent of `contact`, pass `swapped: true`.
+- With no `otherContact` and a `firstName`, the other person is created as a **partial contact**: listed in the relationship, kept out of the main lists. That's the right shape for "X's mom" with no name of her own.
+- Types are per account. Look them up by `key` (`parent_child`, `sibling`, `partner`, `friend`, …).
+
+## Life events
+
+- `CreateLifeEvent(user, vault, contact: me, lifeEventType, happenedOn: CarbonImmutable, title, narrative, location, participants: [contacts…])`.
+- Types are per account. Look them up by `key`. The built-in `trip` type has no photo field (only mode, reference, ticket, note), so put photo links in the narrative.
+- There is no end-date parameter: for a trip, set `ended_on` after creating (`forceFill(['ended_on' => …])->save()`).
+- Participants are set at creation. To add people later, recreate the event (`DestroyLifeEvent` then `CreateLifeEvent` with the same title, narrative and location) inside one transaction, or let the user add them in the UI.
+
+## Reminders
+
+- `CreateManualReminder(user, record: contact, name, startsOn: 'YYYY-MM-DD', cadence: ReminderCadenceEnum::Once|Weekly|Monthly|Yearly, timeOfDay: 'HH:MM')`.
+- `DestroyReminder(user, reminder)` also cancels its upcoming occurrences.
+- Look for a reminder with the same name on the same contact before creating one.

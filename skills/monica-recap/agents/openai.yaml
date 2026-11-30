@@ -1,0 +1,4 @@
+interface:
+  display_name: "Monica Recap"
+  short_description: "Record a day or a trip in Monica, with people, photos and follow-ups"
+  default_prompt: "Use $monica-recap to record this trip in Monica: read the conversation I name, pick the best group photos, add the new people and ask me about them."
