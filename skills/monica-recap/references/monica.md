@@ -19,6 +19,9 @@ Wrap a change in `DB::beginTransaction()` and end with `DB::rollBack()` for the 
 - Phone numbers live in a repeater. Find the field with key `phone` in the contact's structure version, and its parent field (the repeater). Then:
   1. `CreateFieldValueRow(user, valuable: contact, field: repeater)`;
   2. `SetFieldValue(user, valuable: contact, field: phoneField, row, value: '+1…')`.
+- A new contact starts on the vault's **default template**. After an import, that default can still be a basic template (photo, birthday, phone, email, address, note) while the imported contacts use a richer one (social profiles, how we met, studies, interests, gift ideas). Check the default with `VaultDefaultTemplate`. If it's the basic one, make the rich one the default (`SetVaultDefaultTemplate(user, vault, structureVersion)`), and move the contacts still on the basic one with `MoveRecordToStructureVersion(user, record, structureVersion)`, which carries their values over. Compare each contact's count of values before and after the move.
+- **How we met** lives in the rich template: `met_context`, `met_where`, `met_on` (a date; the year or month can be unknown) and `introduced_by` (a related contact). Fill only what the user said.
+- Social profiles live in the `online_profiles` repeater: one row per profile, with `online_profile_label` ("Instagram", "LinkedIn") and `online_profile_link` (the URL). When the user gives a profile, add it there, and drop the matching "Add … on …" reminder if it hasn't fired yet.
 - To find a field in a structure, use `Field::where('key', …)->whereHas('sectionVersion.structureVersions', fn ($q) => $q->where('structure_versions.id', $contact->structure_version_id))`.
 
 ## Relationships
