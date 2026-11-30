@@ -11,6 +11,7 @@ Copy this directory into your agent's skill directory under the name `monica-rec
 Example requests:
 
 - "Use $monica-recap for the trip from Thursday to Saturday; you can read the trip's WhatsApp group."
+- "Use $monica-recap for the end of the day."
 - "Recap today in Monica: dinner with the team."
 - "Add the people from last weekend who aren't in Monica yet, and ask me about them."
 
@@ -28,7 +29,7 @@ It bundles no credentials or integrations.
 | [SKILL.md](SKILL.md) | Entry point, scope, workflow and safety rules |
 | [Sources](references/sources.md) | WhatsApp database and Immich: where the facts are and how to read them; privacy |
 | [Monica notes](references/monica.md) | Monica v6 actions for contacts, relationships, life events and reminders, with their pitfalls |
-| [Questions](references/questions.md) | What to ask about the event and each new person, and the defaults applied without asking |
+| [Questions](references/questions.md) | The end-of-day reflection, what to ask about an event and each new person, and the defaults applied without asking |
 | [Agent metadata](agents/openai.yaml) | Codex discovery metadata |
 
 ## Contributing and license

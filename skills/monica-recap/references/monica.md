@@ -35,6 +35,10 @@ Wrap a change in `DB::beginTransaction()` and end with `DB::rollBack()` for the 
 - There is no end-date parameter: for a trip, set `ended_on` after creating (`forceFill(['ended_on' => …])->save()`).
 - Participants are set at creation. To add people later, recreate the event (`DestroyLifeEvent` then `CreateLifeEvent` with the same title, narrative and location) inside one transaction, or let the user add them in the UI.
 
+## Fixing a relationship's direction
+
+To flip a parent link entered backwards, use `UpdateRelationship(user, vault, contact, relationship, relationshipType, status, startedOn, endedOn, contactHoldsRoleA)`. Pass the existing status and dates, and set `contactHoldsRoleA` to whether `contact` should be the parent. Check the family links after an import: a source app's "parent" can mean the opposite.
+
 ## Reminders
 
 - `CreateManualReminder(user, record: contact, name, startsOn: 'YYYY-MM-DD', cadence: ReminderCadenceEnum::Once|Weekly|Monthly|Yearly, timeOfDay: 'HH:MM')`.

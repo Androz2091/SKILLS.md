@@ -9,6 +9,11 @@ Turn "today" or "that trip" into one well-formed memory in Monica: what happened
 
 This skill writes to the user's own Monica. It does not message anyone, post anywhere, or change other services. Reading a chat's text needs the user's explicit permission for that conversation.
 
+## Two modes
+
+- **End of day:** ask the [end-of-day questions](references/questions.md#end-of-day) first, and write one journal entry for the day from the answers. Then look at the day's chats and photos only for what the answers mention (a dinner, a person), with the user's permission, and record any event, people facts and new contacts as below.
+- **Trip or event:** run the workflow below, and ask the questions about the event and the new people at the end.
+
 ## Inputs to confirm first
 
 - **The period**: one day, or a trip's first and last day. Ask if the user did not say.
