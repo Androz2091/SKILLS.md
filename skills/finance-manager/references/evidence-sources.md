@@ -6,6 +6,10 @@ Start with the posted transaction's full original descriptor and native currency
 
 Browser UI structure can change. Inspect current controls rather than reusing row positions, generated IDs, or a previously focused input. A date or amount cell may enter inline edit mode when clicked; use the actual detail control. Close untouched editors without typing. If editing, verify the exact row before saving.
 
+Saves in a detail panel can take a moment. Wait for the save to finish, and confirm the list shows the new value, before opening another row: a panel opened too early can carry the previous row's unsaved edits (payee, notes) into the new one. If the panel shows another row's values, cancel rather than save. When several fields (category, notes, tags) are set in one save, check each one afterwards; a tag in particular can be dropped silently, so re-open the row and add it alone. Avoid hard page reloads: they can end the session, and only the user may sign in again.
+
+For many rows that share a category, the ledger's native bulk edit is faster and less error-prone than row-by-row edits. Pending rows may not be selectable in bulk, and selecting a single row may open the detail panel instead.
+
 Re-locate a row immediately before every inline edit and confirm that the focused editor belongs to the expected row (date and amount) before typing. Layouts shift after saves, sorting, and pagination, so coordinates from a previous step can land on a neighbouring transaction. If a wrong row was edited, revert it first and check whether the mistake created a payee rule.
 
 Read pending status explicitly. A “hide pending” divider can follow the pending group rather than precede it. “Unreviewed” and “uncleared” do not necessarily mean pending.
@@ -29,6 +33,8 @@ Check the direction (sent or received) before explaining a transfer. Use the mem
 
 Use the authorized signed-in account. Ask the user to complete login/MFA when needed; never request or store credentials.
 
+Read the charge's original descriptor before searching orders: memberships (for example a Prime fee) and some other account charges appear neither in order history nor in digital orders.
+
 Match a bank charge to order payment/transaction details rather than only the order headline total. Check split shipments, several charges per order, delayed posting, tax, discounts, protection plans, later adjustments, and refunds. Verify the payment instrument privately when several cards are used.
 
 Classify by actual items. A marketplace purchase can contain Home, Groceries, Health, Electronics, Sports & Fitness, or other categories. Ask whether ambiguous items were personal, shared, company reimbursable, or returned. A receipt identifies what was purchased, not who ultimately pays.
@@ -36,6 +42,8 @@ Classify by actual items. A marketplace purchase can contain Home, Groceries, He
 Prefer invoice line totals including tax. When a charge combines categories and tax is not itemized, allocate tax/discounts proportionally to eligible items, round in native currency, and assign the remainder so the split exactly equals the bank charge. Record the estimation privately.
 
 For partial returns, exclude only the returned portion and corresponding refund. A repeated small credit is not automatically a duplicate; compare source refund events and original payment adjustments. Do not submit a return or refund request as part of categorization unless explicitly authorized.
+
+A refund can be issued to the account's gift-card balance instead of the card. The bank then never shows a credit; the balance pays part of a later order, whose bank charge is lower than its order total. Follow the order's payment breakdown (gift card versus card), classify the original charge by its item as if kept, and classify only the card-paid part of the later order. Note the link on both rows.
 
 ## Central or another payroll portal
 

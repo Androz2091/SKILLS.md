@@ -15,7 +15,7 @@ Use existing equivalents where possible. Inspect settings rather than assuming a
 | Income – Card Rewards | Income | Income | Card benefits, travel credits, and rewards |
 | Economic expense categories | Included | Expense | Costs the user ultimately bears |
 
-Suggested expense vocabulary: Rent; Restaurants; Cafés; Groceries; Home; Health; Personal Care; Electronics; Education; Entertainment & Activities; Sports & Fitness; Taxi / Ride-hailing; Bike share; Transport; Travel; Subscriptions; Software & Hosting; Bank & Card Fees; Business Payroll.
+Suggested expense vocabulary: Rent; Restaurants; Cafés; Groceries; Home; Health; Personal Care; Electronics; Education; Entertainment & Activities; Sports & Fitness; Taxi / Ride-hailing; Bike share; Transport; Travel; Subscriptions; Software & Hosting; Bank & Card Fees; Business Payroll; Clothing; Gift.
 
 Use a neutral business-payroll name in shared instructions. If a live ledger has a person-specific category, map it privately rather than renaming it without request.
 
@@ -25,7 +25,7 @@ An excluded cash flow still affects the actual bank balance. Excluding it from a
 
 | Evidence or situation | Treatment |
 |---|---|
-| Pending authorization | Wait for posting; do not finalize categorization or count it as a separate settled purchase. Native splits may be unavailable until the transaction posts |
+| Pending authorization | Do not count it as a separate settled purchase. Once the user confirms its meaning, category and notes can usually be set on the pending row already; native splits may be unavailable until it posts. Re-check the posted row: some ledgers replace the pending record and drop the edits |
 | Movement between accounts owned by the user | Transfers on both recorded sides; identify fees separately |
 | Person acts as a currency-transfer intermediary | Transfers if ownership is confirmed; the person's name does not make it income or a friend advance |
 | Recurring deposit to the user's own savings/investment account | Transfers when ownership is confirmed; verify whether the product includes a genuine insurance premium or fee |
@@ -44,6 +44,8 @@ An excluded cash flow still affects the actual bank balance. Excluding it from a
 | Merchant price adjustment or partial ride reversal | Reduce the original economic expense category, unless it belongs to a return already tracked in Receivable – Merchant |
 | One-time application purchase | Software & Hosting under this category vocabulary |
 | Recurring personal membership/media subscription | Subscriptions, or the established activity category if the user budgets it there |
+| Newly identified or accidental subscription | Subscriptions. Report the billing cadence, the next renewal date, and the monthly-equivalent cost (a weekly plan costs about 4.3× its price per month). Cancelling or requesting a refund is the user's action; categorize a later refund in the same category to offset the charge |
+| Insurance premium with no Insurance category | The category of what it insures (for example renter's insurance in Home) rather than creating a category unasked |
 | Luggage storage and other personal trip costs | Travel; shared/company portions still follow receivable rules |
 
 Do not categorize every visit to a cafe as a company expense just because a previous work meeting was reimbursable. The event's purpose determines treatment. The same applies to shared delivery accounts, online marketplaces, and payments bearing an employer's name.
@@ -62,6 +64,8 @@ Let a posted restaurant bill be `T`, the user's portion `U`, and the two other p
 - If only `A` has arrived, `B` remains outstanding. Zero net category balance across unrelated people is not proof that every advance is settled.
 
 One repayment can cover several purchases; one purchase can have several repayments. Match counterparty, purpose/memo, amount, currency, and timing together. Equal amounts or same-day posting are candidate evidence, not proof. Preserve the unused portion of a combined repayment for further reconciliation.
+
+At a merchant the user visits routinely, their usual spend is a useful baseline: a bill well above it on the day of a repayment is a strong candidate for the bill that included the other person's share, and the excess should roughly equal the repayment. Confirm with the user before splitting; the baseline narrows candidates, it does not prove the match.
 
 Track each match only once. Derive outstanding amounts from linked evidence per event/person/currency. For cross-currency settlements, document the agreed conversion, fees, and any accepted difference rather than forcing equality with the app's reporting exchange rate.
 
