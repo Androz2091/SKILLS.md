@@ -13,7 +13,7 @@ A short reflection, every question optional, answerable in two minutes. More que
 5. **Who I talked with, what I learned about them, and what I'll ask them next time.** This covers people already in Monica, not only new ones: that's where interactions get deeper.
 6. **Mood out of 10.** One number, for trends. The user may also log it elsewhere (for example in a health app); if so, remind them in one line at the end.
 
-Where the answers go:
+Where the answers go (in the user's exact words, see [the rule](../SKILL.md#the-users-words-are-never-changed)):
 
 - **The entry:** one journal life event for the day, on Me. Use the vault's journal type if it has one (a custom "Journal entry" type with photos and tags), else the built-in `reflection`.
   - Title: answer 1.

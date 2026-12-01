@@ -42,6 +42,14 @@ Wrap a change in `DB::beginTransaction()` and end with `DB::rollBack()` for the 
 
 To flip a parent link entered backwards, use `UpdateRelationship(user, vault, contact, relationship, relationshipType, status, startedOn, endedOn, contactHoldsRoleA)`. Pass the existing status and dates, and set `contactHoldsRoleA` to whether `contact` should be the parent. Check the family links after an import: a source app's "parent" can mean the opposite.
 
+## Text is stored escaped
+
+The preview stores `>` and `<` from `SetFieldValue` as `&gt;` and `&lt;`, then escapes them again on the page, so a note shows `&gt;`. After writing a note, read it back. Where the only difference is these entities, update that `field_values` row's text (`value_text` or `value_string`) to the raw characters, then check the page.
+
+## Changing an event's participants
+
+`UpdateLifeEvent(user, vault, contact: me, lifeEvent, lifeEventType, happenedOn, title, narrative, location, durationInMinutes, participants: [...], values: null)`. Pass the event's current title, narrative and location unchanged. `values: null` leaves every field value, photos included, as it is. Check afterwards that the narrative and the number of values are identical.
+
 ## Reminders
 
 - `CreateManualReminder(user, record: contact, name, startsOn: 'YYYY-MM-DD', cadence: ReminderCadenceEnum::Once|Weekly|Monthly|Yearly, timeOfDay: 'HH:MM')`.
