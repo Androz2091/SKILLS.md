@@ -34,10 +34,24 @@ This skill writes to the user's own Monica. It does not message anyone, post any
    - **Narrative**: in the user's language, first person, a few lines. Who organised, who was there, one line per day with the highlights, and the closing mood (a rating someone gave, the next plan).
    - **Participants**: Me, plus every matched contact.
 4. **Pick the photos.** Choose one or two group photos where everyone is visible, eyes open, with the setting in view; prefer different moments. Show them to the user when you can. If the event type has no photo field, add the links to the photos in the narrative.
-5. **Create the new people** as contacts with the name and the phone number you have. Add relationships the chat makes explicit, for example someone's mother as a parent. A person known only through someone else ("X's mom") with no name of their own becomes a partial contact via the relationship.
+5. **Create the new people** as contacts with the name and the phone number you have, on the vault's rich template (see [Monica notes](references/monica.md#people): check the vault's default template before the first one). Add relationships the chat makes explicit, for example someone's mother as a parent. A person known only through someone else ("X's mom") with no name of their own becomes a partial contact via the relationship.
 6. **Add reminders** for every new contact, one-time, the next morning at 09:00: "Add <first name> on Instagram" and "Add <first name> on LinkedIn", in the user's language. Skip one if the contact already has that profile.
-7. **Ask the user** the questions in [Questions](references/questions.md): about the event first, then a few about each new person. Keep it to what matters and accept "I don't know". Write the answers into the contacts (names, how you met, notes, dates) and report what changed.
+7. **Ask the user** the questions in [Questions](references/questions.md): about the event first, then a few about each new person. **For every contact you create, always ask how the user met them and when**, even if the chat seems to answer it; "I don't know" is a fine answer, and then you leave the fields empty. Keep it to what matters and accept "I don't know". Write the answers into the contacts (names, how you met, notes, dates) in the user's exact words, and report what changed.
 8. **Verify** by reading back the event (dates, participant count, narrative) and the new contacts. Report the event, the photos chosen, the contacts created, the reminders, and what is still unknown.
+
+## The user's words are never changed
+
+**Store everything the user writes exactly as written:** notes, journal text, answers, pasted texts. Don't fix spelling or grammar, don't rephrase, translate, summarise, reorder, add headings, or add facts and guesses of your own, not even an obvious correction.
+
+- **A note about one person, cut from a longer text,** is an exact substring of it. Check that before writing.
+- **Leave out only** lines that are clearly instructions to you, such as "add this to her contact".
+- **After writing, read the value back** and compare it with the source, byte for byte. Fix anything the app altered; see [Monica notes](references/monica.md#text-is-stored-escaped).
+- **Your own additions** (a date, a link, an inference) go nowhere unless the user asks, and then in a separate note. A title is the user's words, or ask for one.
+
+## Rules for new contacts
+
+- **Always ask how and when you met.** Every time you create a contact, ask the user how they met this person (where, through whom, in what context) and when (a date, a month, or an approximate period). Not knowing is fine: record what they know, leave the rest empty, and don't ask again.
+- **Use the rich template.** A new contact starts on the vault's default template. Make sure that default is the vault's full template, with how-we-met, social profiles, studies and interests, before you create anyone. A contact created on a basic template has nowhere to store those answers.
 
 ## Writing to Monica safely
 

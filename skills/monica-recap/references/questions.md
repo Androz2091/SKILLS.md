@@ -13,7 +13,7 @@ A short reflection, every question optional, answerable in two minutes. More que
 5. **Who I talked with, what I learned about them, and what I'll ask them next time.** This covers people already in Monica, not only new ones: that's where interactions get deeper.
 6. **Mood out of 10.** One number, for trends. The user may also log it elsewhere (for example in a health app); if so, remind them in one line at the end.
 
-Where the answers go:
+Where the answers go (in the user's exact words, see [the rule](../SKILL.md#the-users-words-are-never-changed)):
 
 - **The entry:** one journal life event for the day, on Me. Use the vault's journal type if it has one (a custom "Journal entry" type with photos and tags), else the built-in `reflection`.
   - Title: answer 1.
@@ -31,7 +31,11 @@ Where the answers go:
 
 Ask at most four or five questions per person, the most useful first:
 
-1. **How you know them:** who introduced you, through which group, school or job. This goes in "How we met".
+1. **How and when you met** (always ask it, for every new contact):
+   - **how:** where, through whom, in what context (group, school, job);
+   - **when:** a date, a month or an approximate period.
+
+   It goes in the "How we met" section: context, place, date, introduced by. "I don't know" is a fine answer: leave those fields empty.
 2. **Their full name**, when only a first name or a nickname is known, and its spelling.
 3. **What they do**, and where they live.
 4. **Links to other people:** a partner, family, or someone from the same group who is already in Monica.
