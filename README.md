@@ -6,6 +6,7 @@ Reusable agent skills for practical workflows.
 |---|---|
 | [Finance Manager](skills/finance-manager/README.md) | Categorize Lunch Money transactions, reconcile shared expenses and reimbursements, verify source records, and manage spending budgets. |
 | [Monica Recap](skills/monica-recap/README.md) | Record the end of a day or a trip in a self-hosted Monica: one life event with participants and photos from WhatsApp and Immich, new contacts, questions about them, and follow-up reminders. |
+| [Story Song](skills/story-song/README.md) | Choose a song for an Instagram story from what the photo makes you feel and your stats.fm listening history. |
 
 ## Using a skill
 
