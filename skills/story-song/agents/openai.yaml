@@ -1,0 +1,4 @@
+interface:
+  display_name: "Story Song"
+  short_description: "Pick an Instagram story song from a photo and your stats.fm history"
+  default_prompt: "Use $story-song to choose a song for this photo: ask me first what it makes me feel, then pick from what I listen to on stats.fm."
