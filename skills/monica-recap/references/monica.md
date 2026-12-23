@@ -44,11 +44,11 @@ To flip a parent link entered backwards, use `UpdateRelationship(user, vault, co
 
 ## Text is stored escaped
 
-The preview stores `>` and `<` from `SetFieldValue` as `&gt;` and `&lt;`, then escapes them again on the page, so a note shows `&gt;`. After writing a note, read it back. Where the only difference is these entities, update that `field_values` row's text (`value_text` or `value_string`) to the raw characters, then check the page.
+`v6.0.0-preview.1` stores `>`, `<` and `&` from `SetFieldValue` as `&gt;`, `&lt;` and `&amp;`, then escapes them again on the page, so a note shows `&gt;`. Builds of `main` from 2026-11-26 on ([#8051](https://github.com/monicahq/monica/pull/8051)) store text as typed. Either way, read a note back after writing it. Where the only difference is these entities, update that `field_values` row's text (`value_text` or `value_string`) to the raw characters, then check the page. Notes written before the fix keep their entities until you fix them.
 
 ## Changing an event's participants
 
-`UpdateLifeEvent(user, vault, contact: me, lifeEvent, lifeEventType, happenedOn, title, narrative, location, durationInMinutes, participants: [...], values: null)`. Pass the event's current title, narrative and location unchanged. `values: null` leaves every field value, photos included, as it is. Check afterwards that the narrative and the number of values are identical.
+`UpdateLifeEvent(user, vault, contact: me, lifeEvent, lifeEventType, happenedOn, userWasThere, title, narrative, location, durationInMinutes, participants: [...], values: null)`. Pass the event's current title, narrative, location and `user_was_there` unchanged: builds of `main` from 2026-11-29 on require `userWasThere`, which `v6.0.0-preview.1` doesn't have. `values: null` leaves every field value, photos included, as it is. Check afterwards that the narrative and the number of values are identical.
 
 ## Reminders
 
