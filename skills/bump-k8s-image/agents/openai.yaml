@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bump K8s Image"
+  short_description: "Open the pull request that deploys the latest build"
+  default_prompt: "Use $bump-k8s-image to open a pull request that deploys the latest successful build of this repository, without merging it."
