@@ -1,0 +1,14 @@
+{
+  "name": "androz2091-skills",
+  "description": "Androz2091's agent skills",
+  "owner": {
+    "name": "Androz2091"
+  },
+  "plugins": [
+    {
+      "name": "androz2091",
+      "source": "./",
+      "description": "Every skill of this repository in one plugin"
+    }
+  ]
+}

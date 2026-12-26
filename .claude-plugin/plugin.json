@@ -1,0 +1,11 @@
+{
+  "name": "androz2091",
+  "displayName": "Androz2091's skills",
+  "description": "Reusable agent skills for practical workflows: budgets, a personal CRM, songs for stories, and keeping the skills themselves in sync.",
+  "author": {
+    "name": "Androz2091",
+    "url": "https://github.com/Androz2091"
+  },
+  "repository": "https://github.com/Androz2091/SKILLS.md",
+  "license": "MIT"
+}

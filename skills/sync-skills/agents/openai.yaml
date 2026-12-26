@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sync Skills"
+  short_description: "Keep your skills the same on GitHub and claude.ai"
+  default_prompt: "Use $sync-skills to check whether my skills are the same on GitHub and on claude.ai, and fix what differs."
