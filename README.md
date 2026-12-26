@@ -12,7 +12,7 @@ Reusable agent skills for practical workflows.
 
 ## Using a skill
 
-**All of them, on claude.ai and in the phone app:** on [claude.ai/customize/plugins](https://claude.ai/customize/plugins), choose **Add > Add marketplace**, enter `Androz2091/SKILLS.md`, turn on **Sync automatically**, then add the `androz2091` plugin. Every merge on `main` then reaches the account by itself.
+**All of them, on claude.ai and in the phone app:** on [claude.ai/customize/plugins](https://claude.ai/customize/plugins), choose **Add > Add marketplace**, enter `Androz2091/SKILLS.md`, then add the `androz2091` plugin. In **Add > Manage marketplaces**, open its **…** menu and turn on **Sync automatically**. Every merge on `main` then reaches the account by itself.
 
 **All of them, in Claude Code only:** `/plugin install androz2091 --marketplace Androz2091/SKILLS.md`.
 

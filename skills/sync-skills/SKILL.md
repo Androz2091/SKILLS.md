@@ -34,7 +34,7 @@ diff -r skills INSTALL_PATH/skills
 
 - **No difference:** GitHub and claude.ai match.
 - **No `androz2091@synced`:** the plugin is not on the account yet, or Claude Code has not started in a terminal since it was added. Give the user the steps below.
-- **A difference:** the download only happens when Claude Code starts in a terminal, so start it once (`claude -p ok` is enough) and compare again. If it is still there, claude.ai has not read the last merge: the user selects **Check for updates** on the marketplace, and turns on **Sync automatically** if it is off.
+- **A difference:** the download only happens when Claude Code starts in a terminal, so start it once (`claude -p ok` is enough) and compare again. If it is still there, claude.ai has not read the last merge: in **Add > Manage marketplaces**, the **…** menu of the marketplace has **Check for updates**, and **Sync automatically**, which is probably off.
 
 Look at `~/.claude/skills` too. A skill of the repository that also sits there is a duplicate that goes stale. Show the user what differs, bring what is worth keeping into the repository, then offer to remove the copy. Never settle a difference by overwriting: it may be the only copy of an edit.
 
@@ -43,5 +43,5 @@ Look at `~/.claude/skills` too. A skill of the repository that also sits there i
 These steps change the user's account, so they do them:
 
 1. Open [claude.ai/customize/plugins](https://claude.ai/customize/plugins), choose **Add**, then **Add marketplace**, and enter `Androz2091/SKILLS.md`.
-2. Turn on **Sync automatically** for it. claude.ai may ask to connect their GitHub account.
+2. Choose **Add**, then **Manage marketplaces**, open the **…** menu of the marketplace and turn on **Sync automatically**. It is off at first, and easy to miss. claude.ai may ask to connect their GitHub account.
 3. Open the `androz2091` plugin and choose **Add**.
