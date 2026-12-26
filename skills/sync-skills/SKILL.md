@@ -21,7 +21,7 @@ You need a shell with `git` and a signed-in `gh`. In a chat without them (claude
 4. **Run `claude plugin validate .`** and fix every error. The `version` warning is expected: without a version every commit counts as a new one, so an update can't be missed.
 5. **Open a pull request** and tell the user what changes in a few lines. They merge it, unless they told you to. claude.ai then picks it up.
 
-To bring in a skill that exists only in `~/.claude/skills`, copy it into `skills/` and follow the same steps.
+To bring in a skill that exists only in `~/.claude/skills`, copy it into `skills/` with `cp -RL` and follow the same steps. It is often a link to another folder, and a link committed as is would be broken everywhere else.
 
 ## Check that both sides match
 
@@ -34,7 +34,7 @@ diff -r skills INSTALL_PATH/skills
 
 - **No difference:** GitHub and claude.ai match.
 - **No `androz2091@synced`:** the plugin is not on the account yet, or Claude Code has not started in a terminal since it was added. Give the user the steps below.
-- **A difference:** the download only happens when Claude Code starts in a terminal, so start it once and compare again. If it is still there, claude.ai has not read the last merge: the user selects **Check for updates** on the marketplace, and turns on **Sync automatically** if it is off.
+- **A difference:** the download only happens when Claude Code starts in a terminal, so start it once (`claude -p ok` is enough) and compare again. If it is still there, claude.ai has not read the last merge: the user selects **Check for updates** on the marketplace, and turns on **Sync automatically** if it is off.
 
 Look at `~/.claude/skills` too. A skill of the repository that also sits there is a duplicate that goes stale. Show the user what differs, bring what is worth keeping into the repository, then offer to remove the copy. Never settle a difference by overwriting: it may be the only copy of an edit.
 
